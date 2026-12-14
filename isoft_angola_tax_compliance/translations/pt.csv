@@ -1,0 +1,9 @@
+Invoice Line Without Amount,Linha da Factura Sem Valor
+AGT rejects invoices that have a line with an amount of 0.00 (error E20).,A AGT rejeita facturas que tenham uma linha com valor 0.00 (erro E20).
+"Set a price or remove these rows. For a free item, keep its normal price and give a discount below 100%, for example 99.99%.","Defina um preço ou remova estas linhas. Para um artigo de oferta, mantenha o preço normal e aplique um desconto inferior a 100%, por exemplo 99.99%."
+Remove these rows from the credit note.,Remova estas linhas da nota de crédito.
+Row #{0}: {1}: {2},Linha n.º {0}: {1}: {2}
+the quantity is zero,a quantidade é zero
+the discount leaves nothing to charge,o desconto não deixa nenhum valor a cobrar
+no price in price list {0} for {1},sem preço na lista de preços {0} para {1}
+no price,sem preço

@@ -278,6 +278,9 @@ doc_events = {
 			"isoft_angola_tax_compliance.nif.validate_transaction",
 			# Credit notes: income account per Return Account Settings (returns.py).
 			"isoft_angola_tax_compliance.returns.apply_to_sales_invoice",
+			# No 0.00 line on an invoice that goes to AGT, which rejects it
+			# with E20 (zero_lines.py).
+			"isoft_angola_tax_compliance.zero_lines.validate",
 		],
 	},
 	# Debit notes: expense account per Return Account Settings (returns.py).
