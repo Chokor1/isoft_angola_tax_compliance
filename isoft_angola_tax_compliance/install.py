@@ -21,6 +21,7 @@ MODULE = "Isoft Angola Tax Compliance"
 def after_install():
 	setup_custom_fields()
 	allow_account_number_edit()
+	set_tax_form_defaults()
 	remove_retired_doctypes()
 	hide_superseded_core_fields()
 	adopt_closing_configuration_profiles()
@@ -31,6 +32,7 @@ def after_install():
 def after_migrate():
 	setup_custom_fields()
 	allow_account_number_edit()
+	set_tax_form_defaults()
 	remove_retired_doctypes()
 	hide_superseded_core_fields()
 	adopt_closing_configuration_profiles()
@@ -40,6 +42,35 @@ def after_migrate():
 def allow_account_number_edit():
 	"""ERPNext locks the number once the account exists; our accountants complete it on the form."""
 	make_property_setter("Account", "account_number", "read_only", 0, "Check", validate_fields_for_doctype=False)
+
+
+# How ISOFT sets up tax on the forms: (doctype, field, property, value, property type).
+TAX_FORM_DEFAULTS = [
+	# Every line carries its VAT template, and tax rows follow from it.
+	("Quotation Item", "item_tax_template", "reqd", 1, "Check"),
+	("Sales Invoice Item", "item_code", "reqd", 1, "Check"),
+	("Sales Taxes and Charges", "charge_type", "read_only", 1, "Check"),
+	("Sales Taxes and Charges", "rate", "read_only", 1, "Check"),
+	("Sales Taxes and Charges", "tax_amount", "read_only", 1, "Check"),
+	("Item Tax", "minimum_net_rate", "hidden", 1, "Check"),
+	("Item Tax", "minimum_net_rate", "read_only", 1, "Check"),
+	("Item Tax", "maximum_net_rate", "hidden", 1, "Check"),
+	("Item Tax", "maximum_net_rate", "read_only", 1, "Check"),
+	# AGT takes no discount on the total with VAT.
+	("POS Profile", "apply_discount_on", "default", "Net Total", "Text"),
+	("POS Profile", "apply_discount_on", "read_only", 1, "Check"),
+	("POS Profile", "tax_category", "reqd", 1, "Check"),
+	("Customer Credit Limit", "credit_limit", "options", "Company:company:default_currency", "Text"),
+]
+
+
+def set_tax_form_defaults():
+	"""Where a site set one of these itself, in Customize Form, its choice stays."""
+	for doctype, fieldname, prop, value, prop_type in TAX_FORM_DEFAULTS:
+		if frappe.get_meta(doctype).has_field(fieldname) and not frappe.db.exists(
+			"Property Setter", {"doc_type": doctype, "field_name": fieldname, "property": prop}
+		):
+			make_property_setter(doctype, fieldname, prop, value, prop_type, validate_fields_for_doctype=False)
 
 
 # Doctypes this app used to ship and has since dropped. Deleting the folder does

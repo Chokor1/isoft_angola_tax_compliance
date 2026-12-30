@@ -196,6 +196,10 @@ before_request = [
 	"isoft_angola_tax_compliance.closing_reports.apply",
 	# Tax Return Account of the Item Tax Template. See item_tax_returns.py.
 	"isoft_angola_tax_compliance.item_tax_returns.apply",
+	# Portuguese amounts in words on every print. See amount_in_words.py.
+	"isoft_angola_tax_compliance.amount_in_words.apply",
+	# Several VAT rates on one order. See order_tax_rows.py.
+	"isoft_angola_tax_compliance.order_tax_rows.apply",
 ]
 # after_request = ["isoft_angola_tax_compliance.utils.after_request"]
 
@@ -205,6 +209,10 @@ before_job = [
 	"isoft_angola_tax_compliance.closing_reports.apply",
 	# Tax Return Account of the Item Tax Template. See item_tax_returns.py.
 	"isoft_angola_tax_compliance.item_tax_returns.apply",
+	# Portuguese amounts in words on every print. See amount_in_words.py.
+	"isoft_angola_tax_compliance.amount_in_words.apply",
+	# Several VAT rates on one order. See order_tax_rows.py.
+	"isoft_angola_tax_compliance.order_tax_rows.apply",
 ]
 # after_job = ["isoft_angola_tax_compliance.utils.after_job"]
 
@@ -276,6 +284,8 @@ doctype_js = {
 	# stack with ERPNext's rather than replacing them.
 	"Customer": "public/js/customer.js",
 	"Supplier": "public/js/supplier.js",
+	# Second date for SAF-T.
+	"Journal Entry": "public/js/journal_entry.js",
 }
 
 # Quotation posts no GL, so it needs no controller override -- only the

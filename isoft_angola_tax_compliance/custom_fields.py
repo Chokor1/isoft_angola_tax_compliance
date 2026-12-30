@@ -156,6 +156,46 @@ def get_custom_fields():
 				"in_list_view": 1,
 			},
 		],
+		# Second date for SAF-T, read by saft_xml. Text, checked by public/js/journal_entry.js.
+		# The two marks were set by the engine this app replaced; SAF-T and the reports
+		# still read them on older journals.
+		"Journal Entry": [
+			{
+				"fieldname": "is_vat_exemption",
+				"fieldtype": "Check",
+				"label": "Is Vat Exemption",
+				"default": "0",
+				"depends_on": "eval:doc.is_vat_exemption",
+				"insert_after": "voucher_type",
+				"read_only": 1,
+			},
+			{
+				"fieldname": "is_tax_withholding",
+				"fieldtype": "Check",
+				"label": "Is Tax Withholding",
+				"default": "0",
+				"depends_on": "eval:doc.is_tax_withholding",
+				"insert_after": "is_vat_exemption",
+				"read_only": 1,
+			},
+			{
+				"fieldname": "use_custom_date",
+				"fieldtype": "Check",
+				"label": "Use Custom Date",
+				"default": "0",
+				"insert_after": "tax_withholding_category",
+			},
+			{
+				"fieldname": "custom_date",
+				"fieldtype": "Data",
+				"label": "Custom Date",
+				"description": "####-##-##",
+				"depends_on": "eval:doc.use_custom_date == 1",
+				"mandatory_depends_on": "eval:doc.use_custom_date == 1",
+				"insert_after": "use_custom_date",
+				"allow_on_submit": 1,
+			},
+		],
 		"Item Tax Template": [
 			{
 				"fieldname": "tax_code",
