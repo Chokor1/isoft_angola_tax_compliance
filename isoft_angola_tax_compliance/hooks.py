@@ -251,11 +251,14 @@ override_doctype_class = {
 # Sales Invoice JS already contributed by isoft_warehouse_location_management / AGT / intelize.
 app_include_js = "/assets/isoft_angola_tax_compliance/js/withholding_preview.js"
 
+doctype_tree_js = {"Account": "public/js/account_tree.js"}
+
 doctype_js = {
 	"Sales Invoice": "public/js/sales_invoice.js",
 	"Quotation": "public/js/quotation.js",
 	# Debit notes: expense account per Return Account Settings.
-	"Purchase Invoice": "public/js/purchase_invoice.js",
+	"Purchase Invoice": ["public/js/purchase_invoice.js", "public/js/purchase_tax_templates.js"],
+	"Purchase Receipt": "public/js/purchase_tax_templates.js",
 	"Tax Withholding Category": "public/js/tax_withholding_category.js",
 	# "Generate Account" for parties without an account row, moved out of ERPNext's
 	# own customer.js / supplier.js. Frappe merges doctype_js across apps, so these

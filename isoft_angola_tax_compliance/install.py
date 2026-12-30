@@ -20,6 +20,7 @@ MODULE = "Isoft Angola Tax Compliance"
 
 def after_install():
 	setup_custom_fields()
+	allow_account_number_edit()
 	remove_retired_doctypes()
 	hide_superseded_core_fields()
 	adopt_closing_configuration_profiles()
@@ -29,10 +30,16 @@ def after_install():
 
 def after_migrate():
 	setup_custom_fields()
+	allow_account_number_edit()
 	remove_retired_doctypes()
 	hide_superseded_core_fields()
 	adopt_closing_configuration_profiles()
 	seed_from_legacy_configuration()
+
+
+def allow_account_number_edit():
+	"""ERPNext locks the number once the account exists; our accountants complete it on the form."""
+	make_property_setter("Account", "account_number", "read_only", 0, "Check", validate_fields_for_doctype=False)
 
 
 # Doctypes this app used to ship and has since dropped. Deleting the folder does
