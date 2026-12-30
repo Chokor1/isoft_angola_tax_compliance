@@ -148,6 +148,8 @@ SUPERSEDED_FIELDS = [
 	# the field became permanently visible and sits confusingly next to the
 	# `Angolan Withholding` table that actually drives the engine.
 	("Customer", "tax_withholding_category"),
+	# The fork showed it only for `withholding_tax` = "Party Based", which no site uses.
+	("Supplier", "tax_withholding_category"),
 ]
 
 
