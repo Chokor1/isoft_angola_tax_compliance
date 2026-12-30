@@ -192,12 +192,20 @@ after_install = "isoft_angola_tax_compliance.install.after_install"
 # Profit and Loss / Trial Balance ignore Angola Closing Voucher entries the same
 # way they ignore Period Closing Voucher (see closing_reports.py). Applied per
 # request and per job so it is active in whichever process runs the report.
-before_request = ["isoft_angola_tax_compliance.closing_reports.apply"]
+before_request = [
+	"isoft_angola_tax_compliance.closing_reports.apply",
+	# Tax Return Account of the Item Tax Template. See item_tax_returns.py.
+	"isoft_angola_tax_compliance.item_tax_returns.apply",
+]
 # after_request = ["isoft_angola_tax_compliance.utils.after_request"]
 
 # Job Events
 # ----------
-before_job = ["isoft_angola_tax_compliance.closing_reports.apply"]
+before_job = [
+	"isoft_angola_tax_compliance.closing_reports.apply",
+	# Tax Return Account of the Item Tax Template. See item_tax_returns.py.
+	"isoft_angola_tax_compliance.item_tax_returns.apply",
+]
 # after_job = ["isoft_angola_tax_compliance.utils.after_job"]
 
 # User Data Protection
@@ -249,7 +257,10 @@ override_doctype_class = {
 # Live preview of the withholding rows before save (server validate stays
 # authoritative). Frappe merges doctype_js across apps, so this stacks with the
 # Sales Invoice JS already contributed by isoft_warehouse_location_management / AGT / intelize.
-app_include_js = "/assets/isoft_angola_tax_compliance/js/withholding_preview.js"
+app_include_js = [
+	"/assets/isoft_angola_tax_compliance/js/withholding_preview.js",
+	"/assets/isoft_angola_tax_compliance/js/item_tax_returns.js",
+]
 
 doctype_tree_js = {"Account": "public/js/account_tree.js"}
 
@@ -322,6 +333,8 @@ doc_events = {
 # See angola_setup/__init__.py.
 override_whitelisted_methods = {
 	"erpnext.accounts.doctype.account.chart_of_accounts.chart_of_accounts.get_charts_for_country": "isoft_angola_tax_compliance.angola_setup.get_charts_for_country",
+	# Knows about returns. See item_tax_returns.py.
+	"erpnext.stock.get_item_details.get_item_tax_map": "isoft_angola_tax_compliance.item_tax_returns.get_item_tax_map",
 }
 
 after_install = "isoft_angola_tax_compliance.install.after_install"

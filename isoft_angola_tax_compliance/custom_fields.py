@@ -145,6 +145,17 @@ def get_custom_fields():
 		# sites running saft_xml, which reads them; declared here under the same
 		# fieldnames so they exist -- with their data untouched -- on any site that
 		# has this app, with or without saft_xml.
+		# Account a credit / debit note posts this tax to. See item_tax_returns.py.
+		"Item Tax Template Detail": [
+			{
+				"fieldname": "tax_return_account",
+				"fieldtype": "Link",
+				"label": "Tax Return Account",
+				"options": "Account",
+				"insert_after": "tax_rate",
+				"in_list_view": 1,
+			},
+		],
 		"Item Tax Template": [
 			{
 				"fieldname": "tax_code",
